@@ -59,39 +59,142 @@
 // }
 #include <stdio.h>
 
-int main() {
-    int sSize;
-    printf("Enter number of characters: ");
-    scanf("%d", &sSize);
+// int main() {
+//     int sSize;
+//     printf("Enter number of characters: ");
+//     scanf("%d", &sSize);
 
-    char s[sSize];
-    printf("Enter characters separated by commas (e.g., h,e,l,l,o): ");
-    for (int i = 0; i < sSize; i++) {
-        // " %c" reads the letter, and "," tells scanf to skip the comma after it
-        scanf(" %c,", &s[i]); 
-    }
+//     char s[sSize];
+//     printf("Enter characters separated by commas (e.g., h,e,l,l,o): ");
+//     for (int i = 0; i < sSize; i++) {
+//         // " %c" reads the letter, and "," tells scanf to skip the comma after it
+//         scanf(" %c,", &s[i]); 
+//     }
 
-    // Your exact pointer logic:
-    char *left = s;
-    char *right = s + sSize - 1;
+//     // Your exact pointer logic:
+//     char *left = s;
+//     char *right = s + sSize - 1;
     
-    while (left < right) {
-        char temple = *left;
-        *left = *right;
-        *right = temple;
-        left++;
-        right--;
+//     while (left < right) {
+//         char temple = *left;
+//         *left = *right;
+//         *right = temple;
+//         left++;
+//         right--;
+//     }
+
+//     // Print output in the same comma-separated format
+//     printf("Output: ");
+//     for (int i = 0; i < sSize; i++) {
+//         printf("%c", s[i]);
+//         if (i < sSize - 1) {
+//             printf(",");
+//         }
+//     }
+//     printf("\n");
+
+//     return 0;
+// }
+
+#include <stdio.h>
+
+// int main() {
+//   int n;
+//   scanf("%d", &n);
+
+//   int nums[n], answer[n];
+//   for (int i = 0; i < n; i++) {
+//     scanf("%d", &nums[i]);
+//   }
+
+//   int prefix = 1;
+//   for (int i = 0; i < n; i++) {
+//     answer[i] = prefix;
+//     prefix *= nums[i];
+//   }
+
+//   int suffix = 1;
+//   for (int i = n - 1; i >= 0; i--) {
+//     answer[i] *= suffix;
+//     suffix *= nums[i];
+//   }
+
+//   for (int i = 0; i < n; i++) {
+//     printf("%d ", answer[i]);
+//   }
+
+//   return 0;
+// }
+
+// #include <stdio.h>
+
+// // int main() {
+// //     char s[1000];
+// //     scanf("%s", &s);
+
+// //     for (int i = 0; s[i] != '\0'; i++) {
+// //         if (s[i] >= 'A' && s[i] <= 'Z') {
+// //             s[i] = s[i] + ('a' - 'A');
+// //         }
+// //     }
+
+// //     printf("%s\n", s);
+// //     return 0;
+// // }
+// #include<stdio.h>
+
+// int main() {
+//     char s[100], t[1000];
+//     scanf("%s %s", s, t);
+
+//     int i = 0, j = 0;
+//     while (s[i] != '\0' && t[j] != '\0') {
+//         if (s[i] == t[j]) {
+//             i++;
+            
+//         }
+//         j++;
+//     }
+
+//     if (s[i] == '\0') {
+//         printf("true\n");
+//     } else {
+//         printf("false\n");
+//     }
+
+//     return 0;
+// }
+
+#include <stdio.h>
+#include <stdio.h>
+
+int main() {
+    int size;
+    scanf("%d", &size);
+
+    int nums[size];
+    for (int i = 0; i < size; i++) {
+        scanf("%d", &nums[i]);
     }
 
-    // Print output in the same comma-separated format
-    printf("Output: ");
-    for (int i = 0; i < sSize; i++) {
-        printf("%c", s[i]);
-        if (i < sSize - 1) {
-            printf(",");
+    int hasDuplicate = 0;
+    for (int i = 0; i < size; i++) {
+        for (int j = i + 1; j < size; j++) {
+            if (nums[i] == nums[j]) {
+                hasDuplicate = 1;
+                break;
+            }
+        }
+        if (hasDuplicate) {
+            break;
         }
     }
-    printf("\n");
+
+    if (hasDuplicate == 1) {
+        printf("true\n");
+    } else {
+        printf("false\n");
+    }
 
     return 0;
 }
